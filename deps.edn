@@ -1,0 +1,13 @@
+{:paths ["src/clojure" "resources" "target/classes"]
+ :deps {org.clojure/clojure {:mvn/version "1.11.1"}
+        org.mongodb/mongodb-driver {:mvn/version "3.12.11"}
+        clojurewerkz/support {:mvn/version "1.5.0"}}
+ :mvn/repos
+ {"sonatype" {:url "https://oss.sonatype.org/content/repositories/releases"
+              :snapshots {:enabled false}
+              :releases {:checksum :fail
+                         :update :always}}
+  "sonatype-snapshots" {:url "https://oss.sonatype.org/content/repositories/snapshots"
+                        :snapshots {:enabled true}
+                        :releases {:checksum :fail
+                                   :update :always}}}}

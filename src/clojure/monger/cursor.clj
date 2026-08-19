@@ -42,13 +42,13 @@
   (:require [monger.core]
             [monger.conversion :refer [to-db-object from-db-object as-field-selector]]))
 
-(defn ^DBCursor make-db-cursor 
+(defn make-db-cursor 
   "initializes new db-cursor."
-  ([^DB db ^String coll]
+  (^DBCursor [^DB db coll]
      (make-db-cursor db coll {} {}))
-  ([^DB db ^String coll ^Map ref]
+  (^DBCursor [^DB db coll ref]
      (make-db-cursor db coll ref {}))
-  ([^DB db ^String coll ^Map ref fields] 
+  (^DBCursor [^DB db coll ref fields] 
     (.find
       (.getCollection db (name coll))
       (to-db-object ref)
@@ -70,11 +70,11 @@
       [opt (< 0 (bit-and (.getOptions db-cur) option-mask))])))
 
 (defn add-option!
-  [^DBCursor db-cur ^String opt]
+  [^DBCursor db-cur opt]
   (.addOption db-cur (get cursor-options (keyword opt) 0)))
 
 (defn remove-option!
-  [^DBCursor db-cur ^String opt]
+  [^DBCursor db-cur opt]
   (.setOptions db-cur (bit-and-not (.getOptions db-cur)
                                    (get cursor-options (keyword opt) 0))))
 
@@ -124,9 +124,9 @@
   "Using add-options with not supported type of options just passes unchanged cursor"
   db-cur)
 
-(defn ^DBCursor reset-options
+(defn reset-options
   "Resets cursor options to default value and returns cursor"
-  [^DBCursor db-cur]
+  ^DBCursor [^DBCursor db-cur]
   (.resetOptions db-cur)
   db-cur)
 
@@ -140,4 +140,3 @@
 
 (defmethod format-as :default [db-cur as]
   db-cur)
-

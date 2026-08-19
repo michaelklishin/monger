@@ -40,8 +40,7 @@
     JodaTime types.
 
     To use it, make sure you add dependencies on clj-time (or JodaTime) and clojure.data.json."
-  (:import [org.joda.time DateTime DateTimeZone ReadableInstant]
-           [org.joda.time.format ISODateTimeFormat])
+  (:import [org.joda.time.base AbstractInstant AbstractPartial])
   (:require [monger.conversion :refer :all]))
 
 ;;
