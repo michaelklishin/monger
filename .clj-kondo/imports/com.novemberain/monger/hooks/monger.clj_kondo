@@ -1,0 +1,22 @@
+(ns hooks.monger
+  (:require
+   [clj-kondo.hooks-api :as api]))
+
+(defn with-collection [{:keys [node]}]
+  (let [[_with-collection db coll & body] (:children node)
+        new-node (api/list-node
+                  (list*
+                   (api/token-node `->)
+                   (api/list-node
+                    [(api/token-node `get) db coll])
+                   body))]
+    (with-meta {:node new-node} (meta node))))
+
+(defn partial-query [{:keys [node]}]
+  (let [[_partial-query & body] (:children node)
+        new-node (api/list-node
+                  (list*
+                   (api/token-node `->)
+                   (api/map-node {})
+                   body))]
+    (with-meta {:node new-node} (meta node))))

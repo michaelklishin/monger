@@ -1,0 +1,4 @@
+{:hooks {:analyze-call {monger.query/partial-query hooks.monger/partial-query
+                        monger.query/with-collection hooks.monger/with-collection}}
+ :lint-as {monger.gridfs/store clojure.core/doto
+           monger.gridfs/store-file clojure.core/->}}
